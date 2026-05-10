@@ -19,7 +19,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   token: null,
 
   login: async (email: string, password: string) => {
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password })
+    const { error } = await supabase.auth.signInWithPassword({ email, password })
     if (error) throw error
     // token & user are set by the onAuthStateChange listener below
   },
