@@ -1,0 +1,70 @@
+/* ===== 赛博朋克导航栏 ===== */
+
+.site-nav {
+  position: sticky; top: 0; z-index: 100;
+  height: 56px; padding: 0 2rem;
+  display: flex; align-items: center;
+  justify-content: space-between;
+  background: var(--nav-bg);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.site-nav::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  opacity: 0.5;
+}
+
+.nav-logo {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700; font-size: 20px;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer; user-select: none;
+}
+.nav-logo span {
+  color: var(--cyan);
+  text-shadow: 0 0 12px rgba(0,200,255,0.6);
+}
+
+.nav-right { display: flex; gap: 10px; align-items: center; }
+
+.theme-toggle {
+  display: flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s; flex-shrink: 0;
+}
+.theme-toggle:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: var(--cyan-dim);
+  box-shadow: 0 0 10px rgba(0,200,255,0.15);
+}
+.theme-toggle svg { width: 16px; height: 16px; display: block; }
+
+.btn-ghost {
+  padding: 6px 16px;
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px; cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+.btn-ghost:hover {
+  background: var(--cyan-dim); color: var(--cyan);
+  border-color: var(--cyan);
+  box-shadow: 0 0 12px rgba(0,200,255,0.2);
+}

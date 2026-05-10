@@ -1,0 +1,134 @@
+/* ========== AI 学习导航 —— 赛博朋克设计系统 ========== */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root, [data-theme="dark"] {
+  --bg: #040d1a;
+  --bg2: #071428;
+  --surface: rgba(8,24,52,0.85);
+  --surface-solid: #081834;
+  --surface2: rgba(0,200,255,0.04);
+  --border: rgba(0,200,255,0.12);
+  --border-glow: rgba(0,200,255,0.35);
+  --text: #e8f4ff;
+  --text-muted: #7bafd4;
+  --text-faint: #3d6a8a;
+  --cyan: #00c8ff;
+  --cyan-dim: rgba(0,200,255,0.15);
+  --cyan-glow: 0 0 20px rgba(0,200,255,0.4);
+  --green: #00ff9d;
+  --green-dim: rgba(0,255,157,0.12);
+  --purple: #a855f7;
+  --purple-dim: rgba(168,85,247,0.12);
+  --yellow: #fbbf24;
+  --radius: 8px;
+  --radius-sm: 4px;
+  --radius-lg: 12px;
+  --nav-bg: rgba(4,13,26,0.9);
+  --scanline-opacity: 0.03;
+}
+
+[data-theme="light"] {
+  --bg: #f5f7fa;
+  --bg2: #ffffff;
+  --surface: rgba(255,255,255,0.9);
+  --surface-solid: #ffffff;
+  --surface2: rgba(22,119,255,0.04);
+  --border: rgba(0,0,0,0.08);
+  --border-glow: rgba(22,119,255,0.25);
+  --text: #1a1a2e;
+  --text-muted: #5a6a7e;
+  --text-faint: #9aa4b2;
+  --cyan: #1677ff;
+  --cyan-dim: rgba(22,119,255,0.1);
+  --cyan-glow: 0 0 16px rgba(22,119,255,0.15);
+  --green: #16a34a;
+  --green-dim: rgba(22,163,74,0.1);
+  --purple: #7c3aed;
+  --purple-dim: rgba(124,58,237,0.1);
+  --yellow: #d97706;
+  --radius: 8px;
+  --radius-sm: 4px;
+  --radius-lg: 12px;
+  --nav-bg: rgba(255,255,255,0.92);
+  --scanline-opacity: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans SC', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background 0.3s, color 0.3s;
+}
+
+html, body, #root { height: 100%; }
+
+/* ---- 扫描线覆盖 ---- */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 1;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 2px,
+    rgba(0,0,0,var(--scanline-opacity)) 2px, rgba(0,0,0,var(--scanline-opacity)) 4px
+  );
+}
+
+/* ---- 网格背景 ---- */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0,200,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,200,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+}
+[data-theme="light"] body::after { opacity: 0.3; }
+
+/* ---- 粒子画布 ---- */
+#bg-canvas {
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none;
+}
+
+/* 所有内容在 canvas 之上 */
+nav, .hero-section, .layout, .ant-modal-root, .ant-message { position: relative; z-index: 10; }
+
+/* ===== Ant Design 全局覆盖 ===== */
+.ant-layout, .ant-layout-header { background: transparent !important; padding: 0 !important; height: auto !important; line-height: normal !important; }
+.ant-modal-content { background: var(--bg2) !important; border: 1px solid var(--border-glow) !important; }
+.ant-modal-header { background: transparent !important; border-bottom: 1px solid var(--border) !important; }
+.ant-modal-title { font-family: 'Rajdhani', sans-serif !important; color: var(--text) !important; font-weight: 700 !important; letter-spacing: 0.06em !important; }
+.ant-modal-close { color: var(--text-faint) !important; }
+.ant-input, .ant-input-password, .ant-select-selector, textarea.ant-input {
+  background: var(--surface2) !important;
+  border-color: var(--border-glow) !important;
+  color: var(--text) !important;
+  font-family: inherit !important;
+}
+.ant-input:focus, .ant-select-selector:focus, textarea.ant-input:focus {
+  border-color: var(--cyan) !important;
+  box-shadow: 0 0 0 2px rgba(22,119,255,0.1) !important;
+}
+.ant-select-arrow, .ant-select-selection-item { color: var(--text-muted) !important; }
+.ant-message-notice-content {
+  background: var(--surface-solid) !important;
+  border: 1px solid var(--cyan) !important;
+  color: var(--cyan) !important;
+  font-family: 'Rajdhani', sans-serif !important;
+  box-shadow: var(--cyan-glow) !important;
+}
+.ant-spin-dot-item { background: var(--cyan) !important; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

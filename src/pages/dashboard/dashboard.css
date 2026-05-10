@@ -1,0 +1,228 @@
+/* ===== Hero 区 ===== */
+.hero-section {
+  padding: 70px 2rem 50px;
+  text-align: center;
+  position: relative;
+}
+.hero-glow {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 300px;
+  background: radial-gradient(ellipse at top, rgba(0,200,255,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 4px 14px;
+  border: 1px solid var(--border-glow); border-radius: 20px;
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--cyan); margin-bottom: 24px;
+  animation: fadeUp 0.6s ease both;
+}
+.hero-label::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 6px var(--green);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.3; }
+}
+
+.hero-section h1 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: clamp(36px, 6vw, 62px);
+  font-weight: 700; line-height: 1.1; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--text);
+  margin-bottom: 4px;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+.glow-word {
+  color: var(--cyan);
+  text-shadow: 0 0 30px rgba(0,200,255,0.5), 0 0 60px rgba(0,200,255,0.2);
+}
+.hero-sub {
+  color: var(--text-muted); font-size: 14px;
+  max-width: 460px; margin: 14px auto 36px;
+  line-height: 1.8; font-weight: 300;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+
+/* ===== 统计条 ===== */
+.stats-bar {
+  display: flex; justify-content: center; gap: 0;
+  margin: 36px auto 0; max-width: 480px;
+  animation: fadeUp 0.6s 0.4s ease both;
+}
+.stat-item {
+  text-align: center; flex: 1; padding: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface); backdrop-filter: blur(10px);
+  position: relative;
+}
+.stat-item:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+.stat-item:last-child  { border-radius: 0 var(--radius) var(--radius) 0; }
+.stat-item + .stat-item { border-left: none; }
+.stat-num {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 26px; font-weight: 700; color: var(--cyan);
+  text-shadow: 0 0 16px rgba(0,200,255,0.5);
+  display: block; line-height: 1; letter-spacing: 0.04em;
+}
+.stat-label { font-size: 11px; color: var(--text-faint); margin-top: 5px; letter-spacing: 0.08em; }
+
+/* ===== 主布局 ===== */
+.layout {
+  max-width: 1280px; margin: 0 auto;
+  padding: 40px 2rem 80px;
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 28px; align-items: start;
+}
+
+/* ===== 侧边栏 ===== */
+.sidebar { position: sticky; top: 72px; }
+.sidebar-section { margin-bottom: 28px; }
+.sidebar-title {
+  font-family: 'Rajdhani', sans-serif; font-size: 10px;
+  font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--text-faint); margin-bottom: 10px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.filter-btn {
+  display: flex; align-items: center;
+  width: 100%; padding: 8px 10px;
+  border-radius: var(--radius-sm); border: 1px solid transparent;
+  background: transparent; color: var(--text-muted);
+  font-family: 'Noto Sans SC', sans-serif; font-size: 13px;
+  cursor: pointer; text-align: left;
+  transition: all 0.15s; gap: 8px;
+  position: relative; overflow: hidden;
+}
+.filter-btn:hover { background: var(--cyan-dim); color: var(--text); border-color: var(--border); }
+.filter-btn.active {
+  background: var(--cyan-dim); color: var(--cyan); border-color: var(--border-glow);
+}
+.filter-btn.active::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 2px; background: var(--cyan); box-shadow: 0 0 8px var(--cyan);
+}
+.filter-icon { font-size: 14px; flex-shrink: 0; }
+.filter-count {
+  font-size: 11px; margin-left: auto;
+  font-family: 'Rajdhani', sans-serif; color: var(--text-faint); flex-shrink: 0;
+}
+.filter-btn.active .filter-count { color: var(--cyan); opacity: 0.8; }
+
+.difficulty-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.diff-btn {
+  padding: 5px 12px; border-radius: 3px; border: 1px solid var(--border);
+  background: transparent; font-size: 12px; cursor: pointer;
+  font-family: 'Rajdhani', sans-serif; font-weight: 600; letter-spacing: 0.06em;
+  color: var(--text-faint); transition: all 0.15s; text-transform: uppercase;
+}
+.diff-btn:hover { color: var(--text); border-color: var(--text-faint); }
+.diff-btn.active-entry { background: rgba(0,255,157,0.1); border-color: var(--green); color: var(--green); }
+.diff-btn.active-mid   { background: rgba(251,191,36,0.1); border-color: var(--yellow); color: var(--yellow); }
+.diff-btn.active-adv   { background: rgba(168,85,247,0.1); border-color: var(--purple); color: var(--purple); }
+
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag-filter {
+  padding: 3px 10px; border-radius: 3px; border: 1px solid var(--border);
+  background: transparent; color: var(--text-faint);
+  font-size: 11px; cursor: pointer; font-family: inherit;
+  transition: all 0.15s; letter-spacing: 0.04em;
+}
+.tag-filter:hover { border-color: var(--border-glow); color: var(--text-muted); }
+.tag-filter.active { background: var(--cyan-dim); border-color: var(--cyan); color: var(--cyan); }
+
+/* ===== 主内容区 ===== */
+.content-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px; gap: 12px;
+}
+.result-count {
+  font-size: 13px; color: var(--text-faint);
+  font-family: 'Rajdhani', sans-serif; letter-spacing: 0.06em;
+}
+.result-count strong { color: var(--cyan); font-weight: 700; }
+
+.sort-select {
+  padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface); font-family: 'Rajdhani', sans-serif;
+  font-size: 13px; font-weight: 600; color: var(--text-muted);
+  outline: none; cursor: pointer; letter-spacing: 0.04em;
+}
+.sort-select:focus { border-color: var(--border-glow); }
+
+.view-toggle {
+  display: flex; gap: 2px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 3px;
+}
+.view-btn {
+  padding: 5px 8px; border: none; border-radius: 2px;
+  background: transparent; cursor: pointer; color: var(--text-faint);
+  transition: all 0.15s; line-height: 1; display: flex;
+}
+.view-btn.active { background: var(--cyan-dim); color: var(--cyan); }
+.view-btn svg { width: 14px; height: 14px; display: block; }
+
+/* ===== 卡片网格 ===== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 14px;
+}
+.cards-grid.list-view { grid-template-columns: 1fr; gap: 8px; }
+
+/* ===== 空状态 ===== */
+.empty-state {
+  grid-column: 1 / -1; text-align: center;
+  padding: 60px 20px; color: var(--text-faint);
+}
+.empty-state svg { width: 48px; height: 48px; margin: 0 auto 16px; opacity: 0.25; }
+.empty-state p { font-size: 14px; font-family: 'Rajdhani', sans-serif; letter-spacing: 0.06em; }
+
+/* ===== 提交横幅 ===== */
+.submit-banner {
+  margin-top: 36px; padding: 28px 32px;
+  border: 1px solid var(--border-glow); border-radius: var(--radius);
+  background: var(--surface); backdrop-filter: blur(12px);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 20px; flex-wrap: wrap;
+  position: relative; overflow: hidden;
+}
+.submit-banner::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(0,200,255,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+.banner-corner {
+  position: absolute; width: 60px; height: 60px;
+}
+.banner-corner.tl { top: 0; left: 0; border-top: 2px solid var(--cyan); border-left: 2px solid var(--cyan); opacity: 0.4; }
+.banner-corner.br { bottom: 0; right: 0; border-bottom: 2px solid var(--cyan); border-right: 2px solid var(--cyan); opacity: 0.4; }
+.banner-text h3 {
+  font-family: 'Rajdhani', sans-serif; font-size: 18px;
+  font-weight: 700; color: var(--text);
+  letter-spacing: 0.04em; margin-bottom: 4px;
+}
+.banner-text p { font-size: 13px; color: var(--text-muted); font-weight: 300; margin: 0; }
+.btn-submit-banner {
+  padding: 9px 20px; border: 1px solid var(--cyan); border-radius: var(--radius-sm);
+  background: var(--cyan-dim); color: var(--cyan);
+  font-family: 'Rajdhani', sans-serif; font-size: 13px; font-weight: 700;
+  cursor: pointer; letter-spacing: 0.1em; text-transform: uppercase;
+  transition: all 0.2s; flex-shrink: 0; white-space: nowrap;
+}
+.btn-submit-banner:hover {
+  background: var(--cyan); color: var(--bg);
+  box-shadow: var(--cyan-glow);
+}
+
+@media (max-width: 768px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; }
+}
